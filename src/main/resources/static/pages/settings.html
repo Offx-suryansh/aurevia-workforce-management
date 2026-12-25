@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AUREVIA workspace settings, security, and access control.">
+  <title>Settings — AUREVIA Workforce Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="settings">
+  <div class="app-loader" id="appLoader" aria-hidden="true">
+    <img class="loader-mark" src="../favicon.svg" alt="">
+    <div class="loader-word">AUREVIA</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><img src="../favicon.svg" alt="" width="38" height="38"></span>
+        <span class="brand-text">
+          <span class="brand-name">AUREVIA</span>
+          <span class="brand-descriptor">WORKFORCE INTELLIGENCE</span>
+        </span>
+      </a>
+      <div class="side-label">Workspace</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../index.html"><i data-lucide="layout-dashboard"></i> Overview</a>
+        <a class="nav-link" href="employees.html"><i data-lucide="users"></i> Employees</a>
+        <a class="nav-link" href="departments.html"><i data-lucide="building-2"></i> Departments</a>
+        <a class="nav-link" href="analytics.html"><i data-lucide="chart-no-axes-combined"></i> Analytics</a>
+        <a class="nav-link" href="reports.html"><i data-lucide="file-bar-chart"></i> Reports</a>
+      </nav>
+      <div class="side-label">System</div>
+      <nav class="side-nav" aria-label="System navigation">
+        <a class="nav-link active" href="settings.html"><i data-lucide="settings-2"></i> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tagline-card">
+          <span>AUREVIA Standard</span>
+          <p>People. Performance. Progress.</p>
+        </div>
+        <div class="user-mini">
+          <div class="avatar avatar-gold js-user-initials">—</div>
+          <div class="user-mini-info">
+            <b class="js-user-name">Loading…</b>
+            <small class="js-user-role">Workspace User</small>
+          </div>
+          <button class="logout-btn js-logout-btn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb">Workspace <i data-lucide="chevron-right"></i> <b>Settings</b></div>
+        </div>
+        <div class="top-actions">
+          <span class="role-pill js-user-role-badge">USER</span>
+          <div class="connection">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="connection-text" id="apiStatus">Connecting</span>
+          </div>
+          <button class="icon-btn" id="refreshBtn" title="Refresh data" aria-label="Refresh data"><i data-lucide="refresh-cw"></i></button>
+          <div class="avatar avatar-navy js-user-initials">—</div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">System &amp; Security</div>
+            <h1>Settings<span class="accent-dot">.</span></h1>
+            <p>Manage your account security, workspace sync behavior, and role-based access.</p>
+          </div>
+        </div>
+
+        <div class="settings-layout">
+          <article class="panel settings-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Signed-in account</h3>
+                <p>Current authenticated session profile</p>
+              </div>
+              <span class="pill" id="profileRole">—</span>
+            </div>
+            <div class="profile-kv">
+              <div><small>Full name</small><b id="profileFullName">—</b></div>
+              <div><small>Username</small><b id="profileUsername">—</b></div>
+              <div style="grid-column:1/-1"><small>Email address</small><b id="profileEmail">—</b></div>
+            </div>
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+              <button class="btn btn-secondary btn-small js-logout-btn"><i data-lucide="log-out"></i> Sign out</button>
+            </div>
+          </article>
+
+          <article class="panel settings-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Change password</h3>
+                <p>Minimum 10 characters · Stored using BCrypt</p>
+              </div>
+              <span class="stat-icon tone-gold"><i data-lucide="key-round"></i></span>
+            </div>
+            <form id="changePasswordForm" class="form-stack">
+              <label class="form-label">Current password
+                <input class="form-input" id="currentPassword" type="password" autocomplete="current-password" required>
+              </label>
+              <div class="form-grid">
+                <label class="form-label">New password
+                  <input class="form-input" id="newPassword" type="password" minlength="10" autocomplete="new-password" required>
+                </label>
+                <label class="form-label">Confirm password
+                  <input class="form-input" id="confirmPassword" type="password" minlength="10" autocomplete="new-password" required>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary btn-small" id="savePasswordBtn"><i data-lucide="shield-check"></i> Update password</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel settings-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Data synchronization</h3>
+                <p>Automatic background refresh interval for this browser</p>
+              </div>
+              <span class="stat-icon tone-navy"><i data-lucide="refresh-cw"></i></span>
+            </div>
+            <label class="form-label">Auto-refresh cadence
+              <select id="refreshInterval" class="select-control">
+                <option value="0">Manual refresh only</option>
+                <option value="15000">Every 15 seconds</option>
+                <option value="30000">Every 30 seconds</option>
+                <option value="60000">Every minute</option>
+                <option value="120000">Every 2 minutes</option>
+              </select>
+            </label>
+            <p class="footnote">Saved locally in this browser. Hidden tabs pause automatic polling automatically.</p>
+          </article>
+
+          <article class="panel settings-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Platform connectivity</h3>
+                <p>Same-origin API endpoint and live health status</p>
+              </div>
+              <span class="stat-icon tone-emerald"><i data-lucide="server"></i></span>
+            </div>
+            <div class="api-endpoint">
+              <i data-lucide="globe"></i>
+              <code id="apiEndpoint">Same origin</code>
+            </div>
+            <div class="connection" style="margin-top:14px;">
+              <span class="status-dot" id="settingsStatusDot"></span>
+              <span id="settingsApiStatus">Checking system health…</span>
+            </div>
+            <p class="footnote">Frontend assets and Spring Boot REST APIs are served from one origin behind HTTPS.</p>
+          </article>
+        </div>
+
+        <article class="panel panel-flush admin-only" id="userManagementPanel">
+          <div class="panel-heading" style="padding:22px 22px 0;">
+            <div>
+              <h3>Access management</h3>
+              <p>Administrator-only workspace accounts (no public registration)</p>
+            </div>
+            <button class="btn btn-primary btn-small" id="openAddUserBtn"><i data-lucide="user-plus"></i> Provision user</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Account</th><th>Role</th><th>Status</th><th class="align-right">Actions</th></tr>
+              </thead>
+              <tbody id="userRows">
+                <tr><td colspan="4" class="empty-cell">Loading workspace accounts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <footer class="footer-note">
+          <strong>AUREVIA</strong><span>·</span>WORKFORCE INTELLIGENCE<span>·</span>People. Performance. Progress.
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="userModal">
+    <div class="modal modal-compact" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Access Control</div>
+          <h2>Provision user</h2>
+        </div>
+        <button class="icon-btn" data-close="userModal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="createUserForm">
+        <label class="form-label">Full name
+          <input class="form-input" id="newUserFullName" required maxlength="100" placeholder="e.g. Priya Kapoor">
+        </label>
+        <div class="form-grid">
+          <label class="form-label">Username
+            <input class="form-input" id="newUserUsername" required minlength="3" maxlength="60" placeholder="priya.hr">
+          </label>
+          <label class="form-label">Role
+            <select class="select-control" id="newUserRole" required>
+              <option value="HR">HR Manager</option>
+              <option value="ADMIN">Administrator</option>
+            </select>
+          </label>
+        </div>
+        <label class="form-label">Email address
+          <input class="form-input" id="newUserEmail" type="email" required maxlength="150" placeholder="priya@company.com">
+        </label>
+        <label class="form-label">Temporary password (min 10 characters)
+          <input class="form-input" id="newUserPassword" type="password" required minlength="10" placeholder="Strong initial password">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="userModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveUserBtn">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

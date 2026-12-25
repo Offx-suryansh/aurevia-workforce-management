@@ -1,0 +1,31 @@
+# Build output
+target/
+*.jar
+*.war
+
+# IDE & editor files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Database backups & runtime logs
+backups/
+*.sql
+*.sql.gz
+*.log
+
+# Keep versioned migrations!
+!database/migrations/*.sql
+
+# Temporary & OS files
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

@@ -1,0 +1,39 @@
+# ==============================================================================
+# AUREVIA — Caddy Reverse Proxy Configuration
+#
+# HTTPS Production (with a domain pointing to your VM's public IP):
+#   Set APP_DOMAIN=hr.yourdomain.com in .env — Caddy automatically obtains and
+#   renews a free Let's Encrypt TLS certificate over ports 80 and 443.
+#
+# Optional ACME email for expiry notices (add inside global block if desired):
+#   {
+#       email you@yourdomain.com
+#   }
+#
+# IP-Only HTTP Testing (no domain yet — do NOT use real credentials over HTTP):
+#   Set APP_DOMAIN=:80 and SESSION_COOKIE_SECURE=false in .env
+# ==============================================================================
+
+{$APP_DOMAIN::80} {
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy aurevia:8080 {
+        health_uri /api/health
+        health_interval 30s
+        health_timeout 5s
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    request_body {
+        max_size 5MB
+    }
+}

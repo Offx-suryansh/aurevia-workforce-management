@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AUREVIA">
+  <rect width="64" height="64" rx="16" fill="#111827"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#B99A68" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M32 14L48 48H41.4L32 27.6L22.6 48H16L32 14Z" fill="#FFFFFF"/>
+  <path d="M24.2 40.5H39.8L37.8 36H26.2L24.2 40.5Z" fill="#B99A68"/>
+  <circle cx="32" cy="12" r="2.2" fill="#B99A68"/>
+</svg>

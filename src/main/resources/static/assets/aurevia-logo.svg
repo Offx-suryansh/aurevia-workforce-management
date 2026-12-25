@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="AUREVIA Workforce Intelligence">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#1A2233"/>
+  <rect x="2.75" y="4.75" width="38.5" height="38.5" rx="10.25" stroke="#B99A68" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M22 13L32.8 36H28.3L22 22.1L15.7 36H11.2L22 13Z" fill="#FFFFFF"/>
+  <path d="M16.7 31H27.3L26 28H18L16.7 31Z" fill="#B99A68"/>
+  <circle cx="22" cy="11.2" r="1.5" fill="#B99A68"/>
+  <text x="53" y="25" font-family="Manrope, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.8" fill="#FFFFFF">AUREVIA</text>
+  <text x="53.5" y="36.5" font-family="Inter, sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.1" fill="#B99A68">WORKFORCE INTELLIGENCE</text>
+</svg>

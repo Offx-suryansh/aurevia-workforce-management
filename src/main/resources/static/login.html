@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to AUREVIA — Workforce Intelligence. People. Performance. Progress.">
+  <title>Sign In — AUREVIA Workforce Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-body" data-page="login">
+  <main class="login-layout">
+    <section class="login-showcase" aria-label="AUREVIA Platform Overview">
+      <div>
+        <img src="assets/aurevia-logo.svg" alt="AUREVIA Workforce Intelligence" height="44">
+      </div>
+
+      <div class="login-hero">
+        <div class="login-hero-kicker">WORKFORCE INTELLIGENCE</div>
+        <h1>People.<br>Performance.<br><span style="color:#B99A68;">Progress.</span></h1>
+        <p>A unified enterprise workspace for structured employee directories, department governance, compensation analytics, and live operational reporting.</p>
+
+        <div class="login-pillars">
+          <div class="login-pillar">
+            <span class="login-pillar-icon"><i data-lucide="shield-check"></i></span>
+            <div>
+              <b>Role-Based Access Control</b>
+              <small>Session-protected workspace with Administrator and HR Manager permissions.</small>
+            </div>
+          </div>
+          <div class="login-pillar">
+            <span class="login-pillar-icon"><i data-lucide="chart-no-axes-combined"></i></span>
+            <div>
+              <b>Live Workforce Insights</b>
+              <small>Metrics calculated directly from your MySQL database with zero fabricated data.</small>
+            </div>
+          </div>
+          <div class="login-pillar">
+            <span class="login-pillar-icon"><i data-lucide="file-spreadsheet"></i></span>
+            <div>
+              <b>Executive Reporting</b>
+              <small>Instant CSV, Excel, and print-ready workforce summaries on demand.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-showcase-foot">
+        <span>AUREVIA Enterprise Edition</span>
+        <span>Secured Same-Origin Architecture</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          <img src="favicon.svg" alt="AUREVIA" width="36" height="36">
+          <div>
+            <div style="font-family:Manrope,sans-serif;font-weight:800;letter-spacing:2.4px;font-size:15px;color:#111827;">AUREVIA</div>
+            <div style="font-size:8.5px;font-weight:700;letter-spacing:1.6px;color:#B99A68;">WORKFORCE INTELLIGENCE</div>
+          </div>
+        </div>
+
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in with your authorized workspace credentials.</p>
+
+        <div class="login-error" id="loginError" role="alert">
+          <i data-lucide="alert-circle"></i>
+          <span id="loginErrorText">Invalid username or password.</span>
+        </div>
+
+        <form id="loginForm" class="form-stack" autocomplete="on" novalidate>
+          <label class="form-label" for="loginUsername">
+            Username
+            <input class="form-input" id="loginUsername" name="username" type="text" placeholder="Enter your username" autocomplete="username" required autofocus>
+          </label>
+
+          <label class="form-label" for="loginPassword">
+            Password
+            <div class="password-field">
+              <input class="form-input" id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" class="btn btn-primary login-submit" id="loginSubmitBtn">
+            <i data-lucide="log-in"></i>
+            Sign in to workspace
+          </button>
+        </form>
+
+        <div class="login-security-note">
+          <i data-lucide="lock"></i>
+          <span>Protected by BCrypt hashing, CSRF verification, and encrypted HTTPS sessions. Accounts are provisioned by your administrator.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

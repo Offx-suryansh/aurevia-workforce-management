@@ -1,0 +1,9 @@
+window.APP_CONFIG = {
+  APP_NAME: "AUREVIA",
+  DESCRIPTOR: "WORKFORCE INTELLIGENCE",
+  TAGLINE: "People. Performance. Progress.",
+  API_BASE_URL: "",
+  AUTO_REFRESH_MS: 30000,
+  CURRENCY: "INR",
+  LOCALE: "en-IN"
+};

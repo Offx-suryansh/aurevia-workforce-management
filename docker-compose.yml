@@ -1,0 +1,119 @@
+# ==============================================================================
+# AUREVIA — Oracle Cloud Always Free Production Stack
+# Single VM Architecture: Caddy (HTTPS) -> Spring Boot (Java 21) -> MySQL 8.4
+# MySQL is strictly private on the internal Docker network (NOT exposed publicly).
+# ==============================================================================
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: aurevia-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-employee_management}
+      MYSQL_USER: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    networks:
+      - aurevia_internal
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=${MYSQL_BUFFER_POOL_SIZE:-256M}
+      - --max-connections=50
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  aurevia:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aurevia-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      PORT: 8080
+      DB_URL: jdbc:mysql://mysql:3306/${DB_NAME:-employee_management}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      SESSION_TIMEOUT: ${SESSION_TIMEOUT:-30m}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@aurevia.local}
+      ADMIN_FULL_NAME: ${ADMIN_FULL_NAME:-Workspace Administrator}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      HR_USERNAME: ${HR_USERNAME:-}
+      HR_EMAIL: ${HR_EMAIL:-}
+      HR_FULL_NAME: ${HR_FULL_NAME:-HR Manager}
+      HR_PASSWORD: ${HR_PASSWORD:-}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms128m -Xmx512m -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom}
+    expose:
+      - "8080"
+    networks:
+      - aurevia_internal
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/api/health > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: aurevia-caddy
+    restart: unless-stopped
+    depends_on:
+      aurevia:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-:80}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - aurevia_internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  mysql_data:
+    name: aurevia_mysql_data
+  caddy_data:
+    name: aurevia_caddy_data
+  caddy_config:
+    name: aurevia_caddy_config
+
+networks:
+  aurevia_internal:
+    name: aurevia_internal
+    driver: bridge

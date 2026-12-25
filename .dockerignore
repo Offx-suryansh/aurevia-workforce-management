@@ -1,0 +1,29 @@
+# Build & IDE artifacts
+target/
+.idea/
+.vscode/
+*.iml
+*.class
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# Backups, logs, archives & OS junk
+backups/
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+
+# Docs & deployment scripts (not needed inside image context)
+documentation/
+deployment/
+database/
+README.md
+FINAL-DELIVERY.md
+docker-compose.yml
+.git/
+.gitignore
