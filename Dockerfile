@@ -6,6 +6,7 @@ WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
+COPY maven-settings.xml /root/.m2/settings.xml
 
 RUN mvn clean package -DskipTests -B
 
