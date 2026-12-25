@@ -12,7 +12,7 @@ AUREVIA is a full-stack workforce management platform for managing employees, de
 | Field | Credentials |
 |---|---|
 | Username | `admin` |
-| Password | `admin@123` |
+| Password | `admin@123 or Sury77889900. ` |
 | Role | Administrator |
 
 *Use a separate demo account. Never publish production credentials.*
